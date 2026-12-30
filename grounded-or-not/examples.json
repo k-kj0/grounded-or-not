@@ -1,0 +1,8 @@
+{
+  "policy": "Refunds are available within 30 days with a receipt. Shipping fees are not refunded.",
+  "cases": [
+    {"name": "Supported", "answer": "Refunds are available within 30 days with a receipt."},
+    {"name": "Not supported", "answer": "We offer free pickup for returns."},
+    {"name": "In between", "answer": "Refunds are available within 30 days, and we offer free pickup."}
+  ]
+}
