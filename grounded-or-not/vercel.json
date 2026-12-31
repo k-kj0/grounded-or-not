@@ -1,0 +1,4 @@
+{
+  "framework": null,
+  "rewrites": [{ "source": "/check", "destination": "/api/check" }]
+}
