@@ -1,3 +1,4 @@
+Run: python local_server.py
 """Small local web page for checker.py. Run: python app.py"""
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
