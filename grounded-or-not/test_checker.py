@@ -26,6 +26,9 @@ class CheckerTests(unittest.TestCase):
     def test_overpromise(self):
         self.assertNotIn("SUPPORTED", verdicts("All purchases are refunded, even without a receipt."))
 
+    def test_missing_condition(self):
+        self.assertEqual(verdicts("Refunds are available within 30 days."), ["NOT SUPPORTED"])
+
 
 if __name__ == "__main__":
     unittest.main()
