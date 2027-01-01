@@ -3,140 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounded or Not: claim checker</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Grounded or Not</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font:14px/1.6 Inter,system-ui,sans-serif;background:#d4c7e4;color:#2a1e35;padding:clamp(8px,3vw,32px)}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
-.app{max-width:1160px;margin:auto;background:#251a30;border-radius:34px;display:grid;grid-template-columns:64px minmax(0,1fr)}
-nav{background:#2f2139;border-radius:34px 0 0 34px;padding:22px 0}
-nav div{position:sticky;top:22px;display:grid;gap:14px;justify-items:center}
-nav a{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#bda9d4;text-decoration:none;font-size:19px;transition:.25s}
-nav a:hover,nav a:focus-visible{background:#f3ecfa;color:#251a30;transform:rotate(-6deg) scale(1.08)}
-main{padding:clamp(16px,3vw,38px)}
-h2{color:#f3ecfa;font-size:24px;margin:34px 0 14px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;color:#f3ecfa}
-h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
-h1 em{color:#9fe8c2}
-.hero p{color:#bda9d4;max-width:44ch}
-.scene{background:linear-gradient(#e7dbf3,#f7efdf);color:#2a1e35;border-radius:30px;padding:14px;text-align:center;rotate:1.2deg;transition:background .4s}
-.scene svg{width:100%;max-height:260px;display:block}
+body{font:14px/1.5 Outfit,system-ui,sans-serif;background:#c7b9da;color:#2a1e35;padding:clamp(8px,2.5vw,28px)}
+.app{max-width:1180px;margin:auto;background:#3b2f45;border-radius:36px;display:grid;grid-template-columns:72px minmax(0,1fr);color:#fff}
+nav{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0}
+nav button{width:46px;height:46px;border:0;border-radius:50%;background:#554961;color:#fff;font-size:19px;cursor:pointer;transition:.25s}
+nav button:hover{transform:scale(1.12) rotate(-8deg)}
+nav button.on{background:#fff;color:#3b2f45}
+main{padding:24px 24px 30px 4px;min-width:0}
+h1{font-size:30px;line-height:1.15}h2{font-size:21px;margin:22px 0 10px}
+.sub{color:#cbbfda}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ex{min-height:128px;padding:20px 14px 12px;border:3px solid transparent;border-radius:22px;font:inherit;color:#2a1e35;text-align:left;cursor:pointer;position:relative;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.ex::before{content:"";position:absolute;top:-4px;left:50%;translate:-50%;width:42px;height:13px;border-radius:0 0 14px 14px;background:#3b2f45}
+.ex b{display:block;font-size:16px;margin-bottom:4px}
+.ex:hover{translate:0 -6px;rotate:-2deg}
+.ex.on{border-color:#fff;translate:0 -6px;box-shadow:0 14px 24px #0006}
+.box{background:#554961;border-radius:24px;padding:18px}
+label{display:block;font-weight:600;margin-bottom:10px}
+textarea{display:block;width:100%;height:78px;margin-top:5px;padding:11px;border:0;border-radius:14px;font:inherit;resize:vertical}
+.btn{border:0;border-radius:30px;padding:11px 26px;background:#fff;color:#2a1e35;font:600 15px Outfit,sans-serif;cursor:pointer}
+.btn:active{transform:scale(.94)}
+.result{color:#2a1e35;border-radius:20px;padding:13px 16px;margin-top:10px;animation:slide .4s both}
+.result p{font-size:17px;font-weight:600}
+.SUPPORTED{background:#cdeedb}.NOT{background:#f7e3b4}.CONTRADICTED{background:#f8c6cd}
+.hero{position:sticky;top:20px;border-radius:34px;padding:16px;color:#2a1e35;text-align:center;background:var(--sky,#d5d2ea);transition:background .5s;overflow:hidden}
+.bubble{background:#fff;border-radius:20px;padding:10px 14px;font-weight:600;min-height:62px;display:grid;place-items:center;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+.hero svg{display:block;width:100%}
 .bob{animation:bob 3s ease-in-out infinite}
-.scene h3{font-size:24px}
-.fan{display:flex;padding:24px 4px 14px;overflow-x:auto}
-.ex{flex:1 0 168px;min-height:150px;margin-right:-18px;padding:20px 24px 14px 16px;border:0;border-radius:22px;background:#f3ecfa;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;rotate:var(--r);transition:translate .3s,rotate .3s;box-shadow:0 14px 28px -12px #000a}
-.ex:nth-child(even){background:#faf3e3}
-.ex::before{content:"";position:absolute;top:-7px;left:50%;translate:-50% 0;width:44px;height:15px;border-radius:20px;background:#251a30}
-.ex b{display:block;font:600 17px Fraunces,Georgia,serif;margin-bottom:8px}
-.ex:hover,.ex:focus-visible,.ex.on{translate:0 -10px;rotate:0deg;z-index:2;outline:3px solid #ffd98e}
-.box{background:#f3ecfa;border-radius:28px;padding:clamp(16px,3vw,28px)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{font-weight:700}
-textarea{display:block;width:100%;min-height:120px;resize:vertical;margin-top:8px;padding:13px;border:2px solid #dccfe9;border-radius:18px;background:#fff;color:inherit;font:inherit;font-weight:400}
-textarea:focus{outline:0;border-color:#251a30}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-button.btn{border:2px solid #251a30;border-radius:30px;padding:10px 22px;background:#251a30;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .15s}
-button.ghost{background:transparent!important;color:#251a30!important}
-button.btn:hover{transform:translateY(-2px)}
-button.btn:active{transform:scale(.95)}
-.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 12px}
-.counts div{border-radius:18px;padding:12px;font-weight:600;font-size:12px}
-.counts b{display:block;font:600 30px Fraunces,Georgia,serif}
-.SUPPORTED{background:#9fe8c2}.NOT{background:#ffd98e}.CONTRADICTED{background:#ffb9c6}
-.result{border-radius:20px;padding:15px 18px;margin-top:10px;animation:slide .45s both}
-.result p{font-size:17px;font-weight:700}
-.result blockquote{background:#fff9;border-radius:12px;padding:8px 12px;margin-top:8px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px}
-.row:nth-child(odd){background:#e8def2}
-.row span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-.row span:last-child{flex:none;font-weight:600}
-.box ul{padding-left:18px}
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
-.js .reveal.in{opacity:1;transform:none}
-@keyframes slide{from{opacity:0;transform:translateX(-28px)}}
-@keyframes bob{50%{transform:translateY(-9px)}}
-@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}.hero,.two{grid-template-columns:1fr}}
-@media(max-width:480px){.counts{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.spark{animation:twinkle 2s ease-in-out infinite}
+.pills{display:flex;gap:8px}
+.pills div{flex:1;border-radius:20px;background:#8a6a45;color:#fff;padding:8px;font-size:12px}
+.pills b{display:block;font-size:22px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:#554961;margin-top:8px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+ul{padding-left:18px}
+[hidden]{display:none!important}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes twinkle{50%{opacity:.2}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;justify-content:center;padding:14px}main{padding:14px}.grid,.how{grid-template-columns:minmax(0,1fr)}.hero{position:static;order:-1}.cards{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<nav aria-label="Sections"><div>
-  <a href="#top" aria-label="Home">⌂</a>
-  <a href="#examples" aria-label="Examples">▦</a>
-  <a href="#check" aria-label="Checker">⊕</a>
-  <a href="#past" aria-label="History">◷</a>
-  <a href="#about" aria-label="How it works">ⓘ</a>
-</div></nav>
+<nav aria-label="Screens">
+  <button class="on" data-view="home" title="Checker" aria-label="Checker">⌂</button>
+  <button data-view="past" title="History" aria-label="History">◷</button>
+  <button data-view="about" title="How it works" aria-label="How it works">ⓘ</button>
+</nav>
 <main>
-  <section class="hero" id="top">
-    <div>
-      <h1>Is the bot <em>grounded</em>, or making it up?</h1>
-      <p>Paste a support policy and the bot's reply. Each claim is marked supported, not supported or contradicted, with the policy line to prove it.</p>
-    </div>
-    <div class="scene" id="scene">
-      <svg viewBox="0 0 300 240" role="img" aria-label="Robot inspector on a sand dune">
-        <circle cx="250" cy="40" r="20" fill="#ffd98e"/>
-        <path d="M0 200Q80 155 170 195T300 185V240H0Z" fill="#f3dfae"/>
-        <g class="bob">
-          <path d="M132 52l-10-24M168 52l10-24" stroke="#3a2a47" stroke-width="4"/>
-          <circle cx="121" cy="26" r="7" fill="#e9a93c"/><circle cx="179" cy="26" r="7" fill="#e9a93c"/>
-          <rect x="100" y="48" width="100" height="70" rx="30" fill="#fff"/>
-          <rect x="115" y="68" width="70" height="30" rx="15" fill="#251a30"/>
-          <circle cx="135" cy="83" r="6" fill="#9fe8c2"/><circle cx="165" cy="83" r="6" fill="#9fe8c2"/>
-          <rect x="112" y="122" width="76" height="60" rx="22" fill="#fff"/>
-          <path d="M108 135l-20 28M192 135l24-18M134 182v20M166 182v20" stroke="#6b5a7d" stroke-width="10" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <div aria-live="polite"><h3 id="headline">Ready to inspect</h3><div id="advice">Pick a card to start.</div></div>
-    </div>
-  </section>
-
-  <h2 id="examples">Try to fool it</h2>
-  <div class="fan" id="fan"></div>
-
-  <section class="reveal" id="check">
-    <h2>Run a check</h2>
-    <div class="box">
-      <div class="two">
-        <label>Policy (source of truth)<textarea id="policy"></textarea></label>
-        <label>Bot answer<textarea id="answer" placeholder="Paste the bot's reply"></textarea></label>
+  <section id="home">
+    <div class="grid">
+      <div>
+        <h1>Is the bot grounded, or making it up?</h1>
+        <p class="sub">Pick a trap or write your own.</p>
+        <div class="cards" id="cards"></div>
+        <h2>Your check</h2>
+        <div class="box">
+          <label>Policy<textarea id="policy"></textarea></label>
+          <label>Bot answer<textarea id="answer" placeholder="Paste the bot's reply"></textarea></label>
+          <button class="btn" id="go">Check claims</button>
+        </div>
+        <div id="results" aria-live="polite"></div>
       </div>
-      <div class="actions">
-        <button class="btn" id="go">Check claims →</button>
-        <button class="btn ghost" id="clear">Clear</button>
-        <span>or Ctrl + Enter</span>
-      </div>
-      <div class="counts">
-        <div class="SUPPORTED"><b id="s">0</b>Supported</div>
-        <div class="NOT"><b id="n">0</b>Not supported</div>
-        <div class="CONTRADICTED"><b id="c">0</b>Contradicted</div>
-      </div>
-      <div id="results" aria-live="polite"></div>
+      <aside class="hero" id="hero">
+        <div class="bubble" id="bubble" aria-live="polite">Hi! Give me an answer to inspect.</div>
+        <svg viewBox="0 0 300 300" role="img" aria-label="Robot inspector">
+          <defs>
+            <radialGradient id="shell" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e4e0f2"/><stop offset="1" stop-color="#a89fc4"/></radialGradient>
+            <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d6a6"/><stop offset="1" stop-color="#c79660"/></linearGradient>
+          </defs>
+          <path class="spark" d="M48 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM252 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>
+          <path d="M0 252Q70 218 160 250T300 232V300H0Z" fill="url(#sand)"/>
+          <ellipse cx="150" cy="268" rx="58" ry="9" fill="#0003"/>
+          <g class="bob">
+            <path d="M122 62l-14-30M178 62l14-30" stroke="#6b5b7b" stroke-width="5"/>
+            <circle class="lamp" cx="106" cy="29" r="10" fill="#e9b44c"/><circle class="lamp" cx="194" cy="29" r="10" fill="#e9b44c"/>
+            <rect x="127" y="240" width="16" height="28" rx="8" fill="#5a4d6b"/><rect x="157" y="240" width="16" height="28" rx="8" fill="#5a4d6b"/>
+            <path d="M105 175Q70 190 72 222" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/>
+            <path d="M195 175Q232 170 236 138" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/>
+            <rect x="104" y="156" width="92" height="90" rx="38" fill="url(#shell)"/>
+            <circle cx="150" cy="202" r="14" fill="#3b2f45"/><circle class="lamp" cx="150" cy="202" r="7" fill="#e9b44c"/>
+            <rect x="80" y="56" width="140" height="104" rx="50" fill="url(#shell)"/>
+            <rect x="98" y="80" width="104" height="56" rx="27" fill="#2b2138"/>
+            <circle cx="126" cy="104" r="9" fill="#a8f0c6"/><circle cx="174" cy="104" r="9" fill="#a8f0c6"/>
+            <path id="mouth" d="M138 121Q150 128 162 121" fill="none" stroke="#a8f0c6" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="pills"><div><b id="s">0</b>Supported</div><div><b id="n">0</b>Not found</div><div><b id="c">0</b>Contradicted</div></div>
+      </aside>
     </div>
   </section>
-
-  <section class="reveal" id="past">
-    <h2>History (this visit)</h2>
-    <div class="box" id="history"><p id="none">No checks yet.</p></div>
+  <section id="past" hidden>
+    <h1>History</h1>
+    <p class="sub">Checks you ran with the button. Clears when you reload.</p>
+    <div id="log"></div>
   </section>
-
-  <section class="reveal" id="about">
-    <h2>Under the hood</h2>
-    <div class="two">
-      <div class="box"><h3>How it decides</h3><ul>
-        <li>Splits the answer into claims.</li>
-        <li>Finds the policy sentence sharing the most words.</li>
-        <li>Compares numbers, "not", "all" and "only".</li>
-      </ul></div>
-      <div class="box"><h3>Where it can be wrong</h3><ul>
-        <li>"Within a month" won't match "30 days".</li>
-        <li>Dropping "with a receipt" can still pass.</li>
-        <li>It reads only the closest policy sentence.</li>
-      </ul></div>
+  <section id="about" hidden>
+    <h1>How it works</h1>
+    <div class="how">
+      <div class="box"><h2>How it decides</h2><ul><li>Splits the answer into claims.</li><li>Finds the closest policy sentence.</li><li>Compares numbers, "not", "all" and "only".</li></ul></div>
+      <div class="box"><h2>Where it can be wrong</h2><ul><li>"Within a month" won't match "30 days".</li><li>Dropping "with a receipt" can still pass.</li><li>It matches words, not meaning.</li></ul></div>
     </div>
   </section>
 </main>
@@ -150,78 +124,89 @@ function add(parent, tag, text = "", cls = "") {
   parent.appendChild(el);
   return el;
 }
-function mood(color, headline, advice) {
-  $("scene").style.background = color;
-  $("headline").textContent = headline;
-  $("advice").textContent = advice;
+const moods = {
+  idle: ["#d5d2ea", "#e9b44c", "M138 121Q150 128 162 121"],
+  good: ["#cdeedb", "#47c98a", "M134 119Q150 135 166 119"],
+  unsure: ["#f7e3b4", "#e9a21f", "M138 124H162"],
+  bad: ["#f8c6cd", "#e5546f", "M136 128Q150 114 164 128"]
+};
+function robot(mood, words) {
+  const [sky, lamp, mouth] = moods[mood];
+  $("hero").style.setProperty("--sky", sky);
+  document.querySelectorAll(".lamp").forEach(el => el.setAttribute("fill", lamp));
+  $("mouth").setAttribute("d", mouth);
+  const bubble = $("bubble");
+  bubble.textContent = words;
+  bubble.style.animation = "none";
+  void bubble.offsetWidth;
+  bubble.style.animation = "";
 }
-function reset() {
+let latest = 0;
+async function run(line, save) {
+  const turn = ++latest;
+  const policy = $("policy").value.trim(), answer = $("answer").value.trim();
   $("results").replaceChildren();
   ["s", "n", "c"].forEach(id => $(id).textContent = 0);
-  mood("", "Ready to inspect", "Pick a card to start.");
-}
-async function run() {
-  const policy = $("policy").value.trim(), answer = $("answer").value.trim();
-  reset();
-  if (!policy || !answer) return mood("", "Something is missing", "Fill in both boxes.");
-  mood("", "Checking…", "");
+  if (!policy || !answer) return robot("unsure", "I need both the policy and the answer.");
+  robot("idle", "Reading the policy…");
   try {
     const res = await fetch("/check", { method: "POST", body: JSON.stringify({ policy, answer }) });
     if (!res.ok) throw new Error();
     const items = await res.json();
+    if (turn !== latest) return;
     const count = v => items.filter(i => i.verdict === v).length;
     const s = count("SUPPORTED"), n = count("NOT SUPPORTED"), c = count("CONTRADICTED");
     $("s").textContent = s; $("n").textContent = n; $("c").textContent = c;
-    if (!items.length) return mood("", "No claims found", "Write a full sentence.");
-    if (c) mood("#ffb9c6", "Don't send this", "It goes against the policy.");
-    else if (n) mood("#ffd98e", "Check before sending", "Some claims lack support.");
-    else mood("#9fe8c2", "Looks grounded", "Every claim matched.");
+    if (!items.length) return robot("unsure", "I found no claims there.");
+    const mood = c ? "bad" : n ? "unsure" : "good";
+    const general = { bad: "Stop! That goes against the policy.", unsure: "Hmm, I can't back all of that up.", good: "All of it matches the policy." };
+    robot(mood, line || general[mood]);
     items.forEach((item, i) => {
       const card = add($("results"), "article", "", "result " + item.verdict.split(" ")[0]);
       card.style.animationDelay = i * 0.12 + "s";
       add(card, "small", item.verdict);
       add(card, "p", item.claim);
-      add(card, "div", item.reason);
-      if (item.evidence) add(card, "blockquote", "Policy line: " + item.evidence);
+      add(card, "div", item.reason + (item.evidence ? " Policy: " + item.evidence : ""));
     });
-    $("none")?.remove();
-    const row = document.createElement("div");
-    row.className = "row";
-    $("history").prepend(row);
-    add(row, "span", answer).title = answer;
-    add(row, "span", `${s}/${items.length} supported`);
+    if (save) {
+      const row = document.createElement("div");
+      row.className = "row";
+      $("log").prepend(row);
+      add(row, "span", answer);
+      add(row, "b", `${s}/${items.length} supported`);
+    }
   } catch {
-    mood("", "Could not check", "The checker did not respond. Please try again.");
+    if (turn === latest) robot("unsure", "I couldn't reach the checker. Try again.");
   }
 }
-$("go").onclick = run;
-$("clear").onclick = () => { $("answer").value = ""; reset(); };
-[$("policy"), $("answer")].forEach(box => box.onkeydown = e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run();
+$("go").onclick = () => run("", true);
+$("answer").oninput = () => document.querySelectorAll(".ex").forEach(el => el.classList.remove("on"));
+document.querySelectorAll("nav button").forEach(button => button.onclick = () => {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === button));
+  ["home", "past", "about"].forEach(id => $(id).hidden = id !== button.dataset.view);
+  scrollTo(0, 0);
 });
 fetch("/examples.json").then(r => r.json()).then(data => {
   $("policy").value = data.policy;
   const cases = [...data.cases,
     { name: "Wrong number", answer: "Refunds are available within 60 days." },
-    { name: "Flipped “no”", answer: "Shipping fees are refunded." }];
+    { name: "Flipped “no”", answer: "Shipping fees are refunded." },
+    { name: "Off topic", answer: "Our office has a nice cafe." }];
+  const lines = ["Yes! That is exactly what the policy says.", "Free pickup? I can't find that anywhere.", "Half right. The pickup part is not in the policy.", "60 days? The policy says 30.", "Oh no. Shipping fees are not refunded.", "A cafe? The policy never mentions one."];
+  const colors = ["#dcd7f0", "#e4e4e4", "#d3ece3", "#f1e2c6", "#f3d5da", "#d6e4f5"];
   cases.forEach((item, i) => {
-    const card = add($("fan"), "button", "", "ex");
-    card.style.setProperty("--r", [-4, 3, -2, 4, -3][i % 5] + "deg");
+    const card = add($("cards"), "button", "", "ex");
+    card.style.background = colors[i % colors.length];
     add(card, "b", item.name);
     add(card, "span", item.answer);
     card.onclick = () => {
       document.querySelectorAll(".ex").forEach(el => el.classList.toggle("on", el === card));
       $("policy").value = data.policy;
       $("answer").value = item.answer;
-      run();
+      run(lines[i], false);
     };
   });
-}).catch(() => mood("", "Examples did not load", "You can still paste your own text."));
-if ("IntersectionObserver" in window) {
-  document.documentElement.classList.add("js");
-  const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add("in")));
-  document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
-}
+}).catch(() => robot("unsure", "Examples did not load."));
 </script>
 </body>
 </html>
