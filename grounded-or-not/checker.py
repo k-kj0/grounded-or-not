@@ -28,6 +28,12 @@ def keywords(text):
     return {stem(w) for w in words(text) if w not in skip and not w.isdigit()}
 
 
+def missing_condition(claim, source):
+    """True if the policy says 'with/if/after/before X' and the claim leaves X out."""
+    found = re.search(r"\b(?:with|if|after|before)\b(.+)", source.lower())
+    return bool(found) and not keywords(found.group(1)) <= keywords(claim)
+
+
 def split_sentences(text):
     return [s.strip() for s in re.split(r"(?<=[.!?;])\s+|\n+", text) if s.strip()]
 
@@ -61,7 +67,7 @@ def judge(claim, sources):
         return "NOT SUPPORTED", best, "The policy does not give this number."
     if (said & ABSOLUTES) - known:
         return "NOT SUPPORTED", best, "The answer promises more than the policy does."
-    if (known & LIMITS) - said:
+    if (known & LIMITS) - said or missing_condition(claim, best):
         return "NOT SUPPORTED", best, "The answer drops a condition from the policy."
     if match < 0.7:
         return "NOT SUPPORTED", best, "Only part of this appears in the policy."
