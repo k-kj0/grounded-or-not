@@ -1,209 +1,224 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounded or not</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Grounded or Not: claim checker</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; padding: 20px; background: #c3b4d6; color: #fff; font: 14px/1.45 Outfit, system-ui, sans-serif; }
-  .app { max-width: 1240px; margin: auto; padding: 24px; background: #3b2f45; border-radius: 34px; display: grid; grid-template-columns: 44px minmax(0,1.45fr) minmax(0,1fr); gap: 24px; align-items: start; }
-  nav { position: sticky; top: 24px; display: grid; gap: 22px; justify-items: center; }
-  nav b { font-size: 26px; }
-  nav a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #554961; color: #fff; text-decoration: none; font-size: 18px; transition: .25s; }
-  nav a:hover { background: #fff; color: #3b2f45; transform: scale(1.15) rotate(-8deg); }
-  h1 { margin: 0; font-size: 28px; } h2 { margin: 22px 0 10px; font-size: 20px; }
-  .sub { margin: 0; color: #c9bdd6; }
-  .fan { display: flex; padding: 10px 0 4px 14px; }
-  .fan button { flex: 1; min-width: 0; height: 190px; margin-left: -14px; padding: 0; overflow: hidden; border: 3px solid #fff; border-radius: 24px; color: #2b2233; font: inherit; cursor: pointer; display: flex; flex-direction: column; rotate: var(--r); transition: translate .3s cubic-bezier(.3,1.6,.5,1), rotate .3s, box-shadow .3s; }
-  .fan button:hover, .fan button:focus-visible, .fan button.active { translate: 0 -14px; rotate: 0deg; z-index: 2; box-shadow: 0 16px 28px #0006; }
-  .art { flex: 1; width: 100%; display: grid; place-items: center; font-size: 40px; font-weight: 800; position: relative; }
-  .art::before { content: ""; position: absolute; top: -10px; width: 44px; height: 20px; border-radius: 0 0 20px 20px; background: #3b2f45; }
-  .fan b { width: 100%; padding: 10px 6px; background: #fffb; font-size: 13px; line-height: 1.2; min-height: 54px; display: grid; place-items: center; }
-  .box { background: #554961; border-radius: 24px; padding: 18px; }
-  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  label { font-weight: 600; }
-  textarea { width: 100%; height: 96px; margin-top: 6px; padding: 12px; border: 2px solid transparent; border-radius: 14px; font: inherit; font-weight: 400; resize: vertical; transition: .25s; }
-  textarea:focus { outline: 0; border-color: #b9a6f5; box-shadow: 0 0 0 4px #b9a6f566; }
-  #go { margin-top: 10px; border: 0; border-radius: 30px; padding: 11px 28px; background: #fff; color: #2b2233; font: 600 15px Outfit, sans-serif; cursor: pointer; transition: .2s; }
-  #go:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #0005; } #go:active { transform: scale(.94); }
-  .card { color: #2b2233; border-radius: 20px; padding: 14px 18px; margin-bottom: 10px; animation: slide .45s both; }
-  .card p { margin: 2px 0; font-size: 17px; font-weight: 600; }
-  .card blockquote { margin: 8px 0 0; padding: 8px 12px; background: #fff9; border-radius: 10px; }
-  .SUPPORTED { background: #cfe8d8; } .NOT { background: #f3e0b5; } .CONTRADICTED { background: #f3c4c4; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th { color: #c9bdd6; font-weight: 400; text-align: left; }
-  td, th { padding: 10px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-bottom: 1px solid #fff2; }
-  tbody tr { animation: slide .4s both; }
-  .hero { position: sticky; top: 20px; overflow: hidden; padding: 16px; border-radius: 34px; color: #2b2233; background: #d3d1e8; text-align: center; transition: background .4s; }
-  .hero svg { display: block; width: 100%; max-height: 300px; }
-  .bob { animation: float 3s ease-in-out infinite; }
-  .eye { transition: translate .15s; animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
-  .snow { animation: snow 5s linear infinite; }
-  .busy .bob { animation-duration: .5s; }
-  .hero h3 { margin: 8px 0 2px; font-size: 26px; line-height: 1.15; } .hero p { margin: 0; }
-  .pills { display: flex; gap: 8px; margin-top: 14px; }
-  .pills div { flex: 1; padding: 8px; border-radius: 22px; background: #8a6a45; color: #fff; font-size: 12px; }
-  .pills b { display: block; font-size: 22px; }
-  details { margin-top: 10px; text-align: left; background: #fff9; border-radius: 16px; padding: 10px 14px; }
-  summary { font-weight: 600; cursor: pointer; }
-  .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .6s; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @keyframes slide { from { opacity: 0; transform: translateX(40px); } }
-  @keyframes float { 50% { transform: translateY(-9px); } }
-  @keyframes blink { 95% { scale: 1 1; } 97% { scale: 1 .1; } }
-  @keyframes snow { from { transform: translateY(-20px); } to { transform: translateY(50px); opacity: 0; } }
-  @media (max-width: 900px) { body { padding: 8px; } .app { grid-template-columns: minmax(0,1fr); padding: 16px; } nav { display: none; } .hero { position: static; } .inputs { grid-template-columns: 1fr; } .fan { overflow-x: auto; padding-top: 20px; } .fan button { flex: 0 0 118px; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:14px/1.6 Inter,system-ui,sans-serif;background:#d4c7e4;color:#2a1e35;padding:clamp(8px,3vw,32px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+.app{max-width:1160px;margin:auto;background:#251a30;border-radius:34px;display:grid;grid-template-columns:64px minmax(0,1fr)}
+nav{background:#2f2139;border-radius:34px 0 0 34px;padding:22px 0}
+nav div{position:sticky;top:22px;display:grid;gap:14px;justify-items:center}
+nav a{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#bda9d4;text-decoration:none;font-size:19px;transition:.25s}
+nav a:hover,nav a:focus-visible{background:#f3ecfa;color:#251a30;transform:rotate(-6deg) scale(1.08)}
+main{padding:clamp(16px,3vw,38px)}
+h2{color:#f3ecfa;font-size:24px;margin:34px 0 14px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;color:#f3ecfa}
+h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
+h1 em{color:#9fe8c2}
+.hero p{color:#bda9d4;max-width:44ch}
+.scene{background:linear-gradient(#e7dbf3,#f7efdf);color:#2a1e35;border-radius:30px;padding:14px;text-align:center;rotate:1.2deg;transition:background .4s}
+.scene svg{width:100%;max-height:260px;display:block}
+.bob{animation:bob 3s ease-in-out infinite}
+.scene h3{font-size:24px}
+.fan{display:flex;padding:24px 4px 14px;overflow-x:auto}
+.ex{flex:1 0 168px;min-height:150px;margin-right:-18px;padding:20px 24px 14px 16px;border:0;border-radius:22px;background:#f3ecfa;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;rotate:var(--r);transition:translate .3s,rotate .3s;box-shadow:0 14px 28px -12px #000a}
+.ex:nth-child(even){background:#faf3e3}
+.ex::before{content:"";position:absolute;top:-7px;left:50%;translate:-50% 0;width:44px;height:15px;border-radius:20px;background:#251a30}
+.ex b{display:block;font:600 17px Fraunces,Georgia,serif;margin-bottom:8px}
+.ex:hover,.ex:focus-visible,.ex.on{translate:0 -10px;rotate:0deg;z-index:2;outline:3px solid #ffd98e}
+.box{background:#f3ecfa;border-radius:28px;padding:clamp(16px,3vw,28px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:700}
+textarea{display:block;width:100%;min-height:120px;resize:vertical;margin-top:8px;padding:13px;border:2px solid #dccfe9;border-radius:18px;background:#fff;color:inherit;font:inherit;font-weight:400}
+textarea:focus{outline:0;border-color:#251a30}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button.btn{border:2px solid #251a30;border-radius:30px;padding:10px 22px;background:#251a30;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .15s}
+button.ghost{background:transparent!important;color:#251a30!important}
+button.btn:hover{transform:translateY(-2px)}
+button.btn:active{transform:scale(.95)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 12px}
+.counts div{border-radius:18px;padding:12px;font-weight:600;font-size:12px}
+.counts b{display:block;font:600 30px Fraunces,Georgia,serif}
+.SUPPORTED{background:#9fe8c2}.NOT{background:#ffd98e}.CONTRADICTED{background:#ffb9c6}
+.result{border-radius:20px;padding:15px 18px;margin-top:10px;animation:slide .45s both}
+.result p{font-size:17px;font-weight:700}
+.result blockquote{background:#fff9;border-radius:12px;padding:8px 12px;margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px}
+.row:nth-child(odd){background:#e8def2}
+.row span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.row span:last-child{flex:none;font-weight:600}
+.box ul{padding-left:18px}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes slide{from{opacity:0;transform:translateX(-28px)}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}nav{display:none}.hero,.two{grid-template-columns:1fr}}
+@media(max-width:480px){.counts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <nav aria-label="Sections">
-    <b>g?</b>
-    <a href="#traps" title="Examples">✦</a>
-    <a href="#check" title="Check an answer">✎</a>
-    <a href="#claims" title="Results">✓</a>
-    <a href="#log" title="History">☰</a>
-  </nav>
-  <div>
-    <h1>Grounded or not</h1>
-    <p class="sub">The bot sounds sure. Does the policy agree?</p>
-    <section id="traps"><h2>Try to fool it</h2><div class="fan" id="fan"></div></section>
-    <section id="check" class="reveal">
-      <h2>Check an answer</h2>
-      <div class="box">
-        <div class="inputs">
-          <label>Policy<textarea id="policy"></textarea></label>
-          <label>AI answer<textarea id="answer" placeholder="Paste the bot's reply"></textarea></label>
-        </div>
-        <button id="go">Check claims</button>
-      </div>
-    </section>
-    <section id="claims" class="reveal"><h2>Claim by claim</h2><div id="results" aria-live="polite"><p class="sub">Nothing checked yet.</p></div></section>
-    <section id="log" class="reveal">
-      <h2>History</h2>
-      <div class="box"><table>
-        <thead><tr><th>Answer</th><th style="width:40%">Result</th></tr></thead>
-        <tbody id="history"></tbody>
-      </table></div>
-    </section>
-  </div>
-  <aside class="hero" id="hero">
-    <svg viewBox="0 0 300 260" role="img" aria-label="Robot inspector standing on a hill">
-      <g fill="#fff"><circle class="snow" cx="40" cy="40" r="4"/><circle class="snow" style="animation-delay:-2s" cx="240" cy="30" r="5"/><circle class="snow" style="animation-delay:-3.5s" cx="270" cy="110" r="3"/><circle class="snow" style="animation-delay:-1s" cx="70" cy="130" r="3"/></g>
-      <path d="M0 215Q75 180 160 212T300 200V260H0Z" fill="#e8c99c"/>
-      <path d="M0 240Q110 215 200 240T300 232V260H0Z" fill="#d9ad73"/>
-      <ellipse cx="150" cy="222" rx="48" ry="8" fill="#0002"/>
-      <g class="bob">
-        <path d="M150 52V30" stroke="#6b5b7b" stroke-width="5"/><circle cx="150" cy="28" r="9" fill="#e0a84e"/>
-        <rect x="95" y="50" width="110" height="80" rx="38" fill="#fff"/>
-        <rect x="112" y="70" width="76" height="36" rx="18" fill="#3b2f45"/>
-        <circle class="eye" cx="134" cy="88" r="7" fill="#b9f0c8"/><circle class="eye" cx="166" cy="88" r="7" fill="#b9f0c8"/>
-        <rect x="112" y="134" width="76" height="60" rx="24" fill="#fff"/>
-        <path d="M110 147l-24 24M190 147l26-18M132 194v24M168 194v24" stroke="#6b5b7b" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="228" cy="119" r="17" fill="#fff6" stroke="#6b5b7b" stroke-width="6"/>
-      </g>
-    </svg>
-    <h3 id="headline">Ready to inspect</h3>
-    <p id="advice">Pick a card or paste an answer.</p>
-    <div class="pills">
-      <div><b id="s">0</b>Supported</div><div><b id="n">0</b>Not found</div><div><b id="c">0</b>Contradicted</div>
+<nav aria-label="Sections"><div>
+  <a href="#top" aria-label="Home">⌂</a>
+  <a href="#examples" aria-label="Examples">▦</a>
+  <a href="#check" aria-label="Checker">⊕</a>
+  <a href="#past" aria-label="History">◷</a>
+  <a href="#about" aria-label="How it works">ⓘ</a>
+</div></nav>
+<main>
+  <section class="hero" id="top">
+    <div>
+      <h1>Is the bot <em>grounded</em>, or making it up?</h1>
+      <p>Paste a support policy and the bot's reply. Each claim is marked supported, not supported or contradicted, with the policy line to prove it.</p>
     </div>
-    <details><summary>How it decides</summary>It splits the answer into claims, finds the closest policy sentence, then compares words, numbers, "not", "all" and "only".</details>
-    <details><summary>Where it can be wrong</summary>It matches words, not meaning. "Within a month" won't match "30 days", and a dropped "with a receipt" can slip through.</details>
-  </aside>
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 300 240" role="img" aria-label="Robot inspector on a sand dune">
+        <circle cx="250" cy="40" r="20" fill="#ffd98e"/>
+        <path d="M0 200Q80 155 170 195T300 185V240H0Z" fill="#f3dfae"/>
+        <g class="bob">
+          <path d="M132 52l-10-24M168 52l10-24" stroke="#3a2a47" stroke-width="4"/>
+          <circle cx="121" cy="26" r="7" fill="#e9a93c"/><circle cx="179" cy="26" r="7" fill="#e9a93c"/>
+          <rect x="100" y="48" width="100" height="70" rx="30" fill="#fff"/>
+          <rect x="115" y="68" width="70" height="30" rx="15" fill="#251a30"/>
+          <circle cx="135" cy="83" r="6" fill="#9fe8c2"/><circle cx="165" cy="83" r="6" fill="#9fe8c2"/>
+          <rect x="112" y="122" width="76" height="60" rx="22" fill="#fff"/>
+          <path d="M108 135l-20 28M192 135l24-18M134 182v20M166 182v20" stroke="#6b5a7d" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div aria-live="polite"><h3 id="headline">Ready to inspect</h3><div id="advice">Pick a card to start.</div></div>
+    </div>
+  </section>
+
+  <h2 id="examples">Try to fool it</h2>
+  <div class="fan" id="fan"></div>
+
+  <section class="reveal" id="check">
+    <h2>Run a check</h2>
+    <div class="box">
+      <div class="two">
+        <label>Policy (source of truth)<textarea id="policy"></textarea></label>
+        <label>Bot answer<textarea id="answer" placeholder="Paste the bot's reply"></textarea></label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="go">Check claims →</button>
+        <button class="btn ghost" id="clear">Clear</button>
+        <span>or Ctrl + Enter</span>
+      </div>
+      <div class="counts">
+        <div class="SUPPORTED"><b id="s">0</b>Supported</div>
+        <div class="NOT"><b id="n">0</b>Not supported</div>
+        <div class="CONTRADICTED"><b id="c">0</b>Contradicted</div>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="reveal" id="past">
+    <h2>History (this visit)</h2>
+    <div class="box" id="history"><p id="none">No checks yet.</p></div>
+  </section>
+
+  <section class="reveal" id="about">
+    <h2>Under the hood</h2>
+    <div class="two">
+      <div class="box"><h3>How it decides</h3><ul>
+        <li>Splits the answer into claims.</li>
+        <li>Finds the policy sentence sharing the most words.</li>
+        <li>Compares numbers, "not", "all" and "only".</li>
+      </ul></div>
+      <div class="box"><h3>Where it can be wrong</h3><ul>
+        <li>"Within a month" won't match "30 days".</li>
+        <li>Dropping "with a receipt" can still pass.</li>
+        <li>It reads only the closest policy sentence.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function add(parent, tag, text = "") {
+function add(parent, tag, text = "", cls = "") {
   const el = document.createElement(tag);
   el.textContent = text;
+  el.className = cls;
   parent.appendChild(el);
   return el;
 }
 function mood(color, headline, advice) {
-  $("hero").style.background = color;
+  $("scene").style.background = color;
   $("headline").textContent = headline;
   $("advice").textContent = advice;
 }
-function countUp(el, target) {
-  let value = 0;
-  el.textContent = 0;
-  const timer = setInterval(() => {
-    if (value >= target) return clearInterval(timer);
-    el.textContent = ++value;
-  }, 150);
+function reset() {
+  $("results").replaceChildren();
+  ["s", "n", "c"].forEach(id => $(id).textContent = 0);
+  mood("", "Ready to inspect", "Pick a card to start.");
 }
 async function run() {
   const policy = $("policy").value.trim(), answer = $("answer").value.trim();
-  $("results").replaceChildren();
-  ["s", "n", "c"].forEach(id => $(id).textContent = 0);
-  if (!policy || !answer) return mood("#d3d1e8", "Something is missing", "Fill in both boxes.");
-  $("hero").classList.add("busy");
+  reset();
+  if (!policy || !answer) return mood("", "Something is missing", "Fill in both boxes.");
+  mood("", "Checking…", "");
   try {
     const res = await fetch("/check", { method: "POST", body: JSON.stringify({ policy, answer }) });
     if (!res.ok) throw new Error();
     const items = await res.json();
     const count = v => items.filter(i => i.verdict === v).length;
     const s = count("SUPPORTED"), n = count("NOT SUPPORTED"), c = count("CONTRADICTED");
-    countUp($("s"), s); countUp($("n"), n); countUp($("c"), c);
-    if (c) mood("#f3c4c4", "Don't send this", "It goes against the policy.");
-    else if (n) mood("#f3e0b5", "Check before sending", "Some claims have no support.");
-    else if (s) mood("#cfe8d8", "Looks grounded", "Every claim matched.");
-    else mood("#d3d1e8", "Nothing to check", "Write a full sentence.");
+    $("s").textContent = s; $("n").textContent = n; $("c").textContent = c;
+    if (!items.length) return mood("", "No claims found", "Write a full sentence.");
+    if (c) mood("#ffb9c6", "Don't send this", "It goes against the policy.");
+    else if (n) mood("#ffd98e", "Check before sending", "Some claims lack support.");
+    else mood("#9fe8c2", "Looks grounded", "Every claim matched.");
     items.forEach((item, i) => {
-      const card = add($("results"), "div");
-      card.className = "card " + item.verdict.split(" ")[0];
-      card.style.animationDelay = i * 0.15 + "s";
-      add(card, "strong", item.verdict);
+      const card = add($("results"), "article", "", "result " + item.verdict.split(" ")[0]);
+      card.style.animationDelay = i * 0.12 + "s";
+      add(card, "small", item.verdict);
       add(card, "p", item.claim);
       add(card, "div", item.reason);
-      if (item.evidence) add(card, "blockquote", "Policy says: " + item.evidence);
+      if (item.evidence) add(card, "blockquote", "Policy line: " + item.evidence);
     });
-    const row = document.createElement("tr");
+    $("none")?.remove();
+    const row = document.createElement("div");
+    row.className = "row";
     $("history").prepend(row);
-    add(row, "td", answer).title = answer;
-    add(row, "td", `${s} supported, ${n} not found, ${c} contradicted`);
-    $("claims").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+    add(row, "span", answer).title = answer;
+    add(row, "span", `${s}/${items.length} supported`);
   } catch {
-    mood("#d3d1e8", "Could not check", "Please try again.");
-  } finally {
-    $("hero").classList.remove("busy");
+    mood("", "Could not check", "The checker did not respond. Please try again.");
   }
 }
+$("go").onclick = run;
+$("clear").onclick = () => { $("answer").value = ""; reset(); };
+[$("policy"), $("answer")].forEach(box => box.onkeydown = e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run();
+});
 fetch("/examples.json").then(r => r.json()).then(data => {
   $("policy").value = data.policy;
   const cases = [...data.cases,
     { name: "Wrong number", answer: "Refunds are available within 60 days." },
     { name: "Flipped “no”", answer: "Shipping fees are refunded." }];
-  const looks = [["#d9d4ee", "✓", -4], ["#dcdcdc", "?", 3], ["#cfe8e0", "½", -2], ["#efe0c4", "60", 4], ["#f0d3d9", "≠", -3]];
-  cases.forEach((c, i) => {
-    const [color, icon, tilt] = looks[i % looks.length];
-    const button = add($("fan"), "button");
-    button.title = c.answer;
-    button.style.background = color;
-    button.style.setProperty("--r", tilt + "deg");
-    add(button, "span", icon).className = "art";
-    add(button, "b", c.name);
-    button.onclick = () => {
-      document.querySelectorAll(".fan button").forEach(b => b.classList.toggle("active", b === button));
+  cases.forEach((item, i) => {
+    const card = add($("fan"), "button", "", "ex");
+    card.style.setProperty("--r", [-4, 3, -2, 4, -3][i % 5] + "deg");
+    add(card, "b", item.name);
+    add(card, "span", item.answer);
+    card.onclick = () => {
+      document.querySelectorAll(".ex").forEach(el => el.classList.toggle("on", el === card));
       $("policy").value = data.policy;
-      $("answer").value = c.answer;
+      $("answer").value = item.answer;
       run();
     };
   });
-});
-$("go").onclick = run;
-if (!calm) {
-  addEventListener("pointermove", e => {
-    const x = (e.clientX / innerWidth - 0.5) * 8, y = (e.clientY / innerHeight - 0.5) * 6;
-    document.querySelectorAll(".eye").forEach(eye => eye.style.translate = `${x}px ${y}px`);
-  });
-  document.body.classList.add("js");
+}).catch(() => mood("", "Examples did not load", "You can still paste your own text."));
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
   const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add("in")));
   document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
 }
