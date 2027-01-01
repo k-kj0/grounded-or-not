@@ -3,135 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounded or Not</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Grounded or Not: the fact-check desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font:15px/1.5 Outfit,system-ui,sans-serif;background:#c7b9da;color:#2a1e35;padding:clamp(8px,2vw,24px);overflow-wrap:anywhere}
-.app{max-width:1220px;margin:auto;background:#3b2f45;border-radius:36px;display:grid;grid-template-columns:92px minmax(0,1fr);color:#fff}
-nav{padding:24px 8px}
-nav div{position:sticky;top:24px;display:grid;gap:12px}
-nav button{border:0;border-radius:20px;padding:10px 2px;background:none;color:#cbbfda;font:600 12px Outfit,sans-serif;cursor:pointer;transition:.25s}
-nav b{display:block;font-size:22px}
-nav button:hover{background:#554961}
-nav button.on{background:#fff;color:#3b2f45}
-main{padding:24px 24px 28px 6px;min-width:0}
-h1{font-size:30px;line-height:1.15}h2{font-size:20px;margin:20px 0 8px}
-.sub{color:#cbbfda}
-.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.ex{padding:16px 12px 12px;border:3px solid transparent;border-radius:20px;font:inherit;font-size:13px;line-height:1.35;color:#2a1e35;text-align:left;cursor:pointer;transition:.25s}
-.ex b{display:block;font-size:15px;margin-bottom:4px}
-.ex:hover{transform:translateY(-5px) rotate(-1.5deg)}
-.ex.on{border-color:#fff;box-shadow:0 12px 22px #0006}
-.box{background:#554961;border-radius:24px;padding:16px}
-label{display:block;font-weight:600;margin-bottom:10px}
-textarea{display:block;width:100%;height:68px;margin-top:5px;padding:10px;border:0;border-radius:14px;font:inherit;resize:vertical}
-.btn{border:0;border-radius:30px;padding:10px 26px;background:#fff;color:#2a1e35;font:600 15px Outfit,sans-serif;cursor:pointer}
-.btn:active{transform:scale(.95)}
-.result{color:#2a1e35;border-radius:20px;padding:13px 16px;margin-top:10px;animation:slide .4s both}
-.result h3{font-size:17px;margin:3px 0}
-.result blockquote{background:#fff9;border-radius:12px;padding:8px 12px;margin:6px 0}
-mark{background:#2a1e35;color:#fff;border-radius:6px;padding:0 6px;font-weight:800}
-.good{background:#cdeedb}.unsure{background:#f7e3b4}.bad{background:#f8c6cd}
-.hero{position:sticky;top:20px;border-radius:34px;padding:16px;color:#2a1e35;text-align:center;background:#d5d2ea;transition:background .4s}
-.bubble{background:#fff;border-radius:20px;padding:10px 14px;font-weight:600;min-height:60px;display:grid;place-items:center}
-.hero svg{display:block;width:100%;max-height:330px}
-.bob{animation:bob 3s ease-in-out infinite}
-#head{transform-origin:150px 150px;transition:.4s}
-.unsure #head{transform:rotate(-12deg)}
-.pose{display:none}
-.idle .p-idle,.good .p-good,.unsure .p-unsure,.bad .p-bad{display:inline}
-.pills{display:flex;gap:8px}
-.pills div{flex:1;border-radius:18px;background:#8a6a45;color:#fff;padding:8px 2px;font-size:12px}
-.pills b{display:block;font-size:22px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:#554961;margin-top:8px}
-.how{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-ul{padding-left:18px}
-[hidden]{display:none!important}
-@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
-@keyframes bob{50%{transform:translateY(-9px)}}
-@media(max-width:860px){body{padding-bottom:90px}.app{grid-template-columns:minmax(0,1fr)}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#2a2133;padding:8px}nav div{position:static;grid-template-columns:repeat(3,1fr)}main{padding:14px}.grid,.how{grid-template-columns:minmax(0,1fr)}.hero{position:static;order:-1}.hero svg{max-height:170px}.cards{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 "Courier Prime",monospace;color:#23201c;background:#8b6a4c repeating-linear-gradient(92deg,#0000 0 38px,#0000000d 38px 41px);padding:20px 12px 60px;overflow-wrap:anywhere}
+.desk{max-width:1040px;margin:auto}
+h1,h2,.hand{font-family:Caveat,cursive;line-height:1.1}
+h1{font-size:clamp(38px,7vw,64px);color:#fff8e8;rotate:-1deg}
+h2{font-size:30px;margin-bottom:8px}
+.intro{color:#fff3dc;margin-bottom:20px}
+.notes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.note{flex:1 1 140px;border:0;padding:18px 10px 12px;background:#ffe977;color:inherit;font:600 22px Caveat,cursive;cursor:pointer;rotate:-2deg;box-shadow:2px 6px 8px #0004;position:relative;transition:.2s}
+.note:nth-child(3n+2){background:#ffc4d0;rotate:2deg}
+.note:nth-child(3n){background:#bfe8ff;rotate:-1deg}
+.note::before{content:"";position:absolute;top:-8px;left:32%;width:36%;height:16px;background:#fff8;rotate:-3deg}
+.note:hover,.note:focus-visible,.note.on{rotate:0deg;translate:0 -6px;box-shadow:4px 14px 16px #0005}
+.note.on{outline:3px solid #23201c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.sheet{background:#fffdf6;padding:22px;box-shadow:3px 8px 18px #0005}
+.policy{background:#fffdf6 repeating-linear-gradient(#0000 0 27px,#9cc3e066 27px 28px)}
+.receipt{rotate:.6deg;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px));padding-bottom:32px}
+textarea{width:100%;height:96px;border:2px dashed #b9ab92;background:#fffdf6cc;font:inherit;color:inherit;padding:10px;resize:vertical}
+#copy{margin-top:12px}
+mark{background:linear-gradient(#ffe45c,#ffe45c) no-repeat;background-size:100% 100%;animation:swipe .6s ease-out;color:inherit}
+.go{margin-top:12px;font:700 16px "Courier Prime",monospace;background:#23201c;color:#fff;border:0;padding:12px 24px;cursor:pointer;box-shadow:4px 4px 0 #c0392b}
+.go:active{translate:4px 4px;box-shadow:none}
+#verdict{font-size:32px;color:#fff8e8;margin:26px 0 10px}
+.claim{background:#fffdf6;padding:16px 18px;margin-bottom:12px;box-shadow:2px 5px 10px #0004;cursor:pointer;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.claim div{flex:1 1 260px}
+.claim:hover,.claim:focus{outline:3px solid #ffe45c}
+.stamp{border:4px double;padding:4px 12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;rotate:-8deg;animation:stamp .45s cubic-bezier(.2,1.8,.4,1) both}
+.SUPPORTED{color:#1e7a45}.NOT{color:#9a6200}.CONTRADICTED{color:#b3261e}
+.wrong{display:inline-block;border:3px solid #c0392b;border-radius:50%;padding:0 7px;color:#c0392b;font-weight:700;rotate:-5deg}
+details{margin-top:24px}
+summary{font:600 28px Caveat,cursive;cursor:pointer;color:#fff8e8}
+details .sheet{margin-top:10px}
+ul{padding-left:20px}
+@keyframes stamp{from{scale:3;opacity:0}}
+@keyframes swipe{from{background-size:0 100%}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<nav aria-label="Screens"><div>
-  <button class="on" data-view="home"><b>⌂</b>Check</button>
-  <button data-view="past"><b>◷</b>History</button>
-  <button data-view="about"><b>ⓘ</b>How it works</button>
-</div></nav>
-<main>
-  <section id="home">
-    <div class="grid">
-      <div>
-        <h1>Is the bot grounded, or making it up?</h1>
-        <p class="sub">Pick an example or write your own.</p>
-        <div class="cards" id="cards"></div>
-        <h2>Your check</h2>
-        <div class="box">
-          <label>Policy<textarea id="policy"></textarea></label>
-          <label>Bot answer<textarea id="answer"></textarea></label>
-          <button class="btn" id="go">Check claims</button>
-        </div>
-        <div id="results" aria-live="polite"></div>
-      </div>
-      <aside class="hero idle" id="hero">
-        <div class="bubble" id="bubble" aria-live="polite">Give me an answer.</div>
-        <svg viewBox="0 0 300 300" role="img" aria-label="Robot inspector">
-          <defs><radialGradient id="shell" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e4e0f2"/><stop offset="1" stop-color="#a196bf"/></radialGradient></defs>
-          <path d="M0 252Q70 218 160 250T300 232V300H0Z" fill="#e3b87d"/>
-          <ellipse cx="150" cy="268" rx="58" ry="9" fill="#0003"/>
-          <g class="bob">
-            <path d="M133 240v24M167 240v24" stroke="#5a4d6b" stroke-width="16" stroke-linecap="round"/>
-            <path d="M108 176Q74 190 74 224" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/>
-            <rect x="104" y="156" width="92" height="90" rx="38" fill="url(#shell)"/>
-            <circle cx="150" cy="202" r="13" fill="#3b2f45"/><circle cx="150" cy="202" r="6" fill="#e9b44c"/>
-            <g class="pose p-idle"><path d="M192 176Q226 190 226 224" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/></g>
-            <g class="pose p-good"><path d="M192 180Q232 188 236 156" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/><circle cx="237" cy="148" r="16" fill="url(#shell)"/><path d="M236 140v-22" stroke="#a196bf" stroke-width="12" stroke-linecap="round"/></g>
-            <g class="pose p-unsure"><path d="M192 180Q232 196 214 160" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/><text x="238" y="100" font-size="56" font-weight="800" fill="#8a6a45">?</text></g>
-            <g class="pose p-bad"><path d="M192 184Q236 190 240 166" fill="none" stroke="url(#shell)" stroke-width="17" stroke-linecap="round"/><rect x="222" y="108" width="44" height="54" rx="18" fill="#e5546f"/><path d="M235 120v20M245 116v24M255 120v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-            <g id="head">
-              <path d="M122 62l-14-30M178 62l14-30" stroke="#6b5b7b" stroke-width="5"/>
-              <circle cx="106" cy="29" r="10" fill="#e9b44c"/><circle cx="194" cy="29" r="10" fill="#e9b44c"/>
-              <rect x="80" y="56" width="140" height="104" rx="50" fill="url(#shell)"/>
-              <rect x="98" y="80" width="104" height="56" rx="27" fill="#2b2138"/>
-              <circle cx="126" cy="103" r="9" fill="#a8f0c6"/><circle cx="174" cy="103" r="9" fill="#a8f0c6"/>
-              <g fill="none" stroke="#a8f0c6" stroke-width="4" stroke-linecap="round">
-                <path class="pose p-idle" d="M139 121Q150 127 161 121"/>
-                <path class="pose p-good" d="M134 119Q150 135 166 119"/>
-                <path class="pose p-unsure" d="M138 125L162 120"/>
-                <path class="pose p-bad" d="M136 128Q150 115 164 128"/>
-              </g>
-            </g>
-          </g>
-        </svg>
-        <div class="pills"><div><b id="s">0</b>Supported</div><div><b id="n">0</b>Not found</div><div><b id="c">0</b>Contradicted</div></div>
-      </aside>
-    </div>
-  </section>
-  <section id="past" hidden>
-    <h1>History</h1>
-    <p class="sub">Checks made with the button. Clears on reload.</p>
-    <div id="log"></div>
-  </section>
-  <section id="about" hidden>
-    <h1>How it works</h1>
-    <div class="how">
-      <div class="box"><h2>How it decides</h2><ul><li>Splits the answer into claims.</li><li>Finds the closest policy sentence.</li><li>Compares words, numbers, "not", "all" and "only".</li></ul></div>
-      <div class="box"><h2>Where it can be wrong</h2><ul><li>"Within a month" won't match "30 days".</li><li>Dropping "with a receipt" can still pass.</li><li>It matches words, not meaning.</li></ul></div>
-    </div>
-  </section>
+<main class="desk">
+  <h1>Did the bot make that up?</h1>
+  <p class="intro">Pick a sticky note. Tap a claim to see its proof on the policy sheet.</p>
+  <div class="notes" id="notes"></div>
+  <div class="two">
+    <section class="sheet policy">
+      <h2>The policy</h2>
+      <textarea id="policy" aria-label="Policy"></textarea>
+      <p id="copy"></p>
+    </section>
+    <section class="sheet receipt">
+      <h2>The bot said…</h2>
+      <textarea id="answer" aria-label="Bot answer"></textarea>
+      <button class="go" id="go">Stamp it</button>
+    </section>
+  </div>
+  <h2 id="verdict" aria-live="polite"></h2>
+  <div id="results"></div>
+  <details><summary>Case file (your checks)</summary><div class="sheet" id="log"></div></details>
+  <details><summary>Where I get it wrong</summary><div class="sheet"><ul>
+    <li>I match words, not meaning, so "within a month" won't match "30 days".</li>
+    <li>Dropping "with a receipt" can still pass.</li>
+    <li>I only compare against the closest policy sentence.</li>
+  </ul></div></details>
 </main>
-</div>
 <script>
 const $ = id => document.getElementById(id);
-const looks = {
-  SUPPORTED: ["good", "✓ Supported"],
-  "NOT SUPPORTED": ["unsure", "? Not supported"],
-  CONTRADICTED: ["bad", "✕ Contradicted"]
-};
 function add(parent, tag, text = "", cls = "") {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -139,88 +81,83 @@ function add(parent, tag, text = "", cls = "") {
   parent.appendChild(el);
   return el;
 }
-// Highlights numbers in text that do not appear in the other text
-function marked(parent, tag, text, other) {
-  const el = add(parent, tag);
-  const known = other.match(/\d+/g) || [];
-  text.split(/(\d+)/).forEach(part => {
-    if (/^\d+$/.test(part) && known.length && !known.includes(part)) add(el, "mark", part);
-    else el.append(part);
+// Shows the policy with the proof sentence highlighted
+function showPolicy(evidence) {
+  const text = $("policy").value, at = evidence ? text.indexOf(evidence) : -1;
+  $("copy").replaceChildren();
+  if (at < 0) return;
+  $("copy").append(text.slice(0, at));
+  add($("copy"), "mark", evidence);
+  $("copy").append(text.slice(at + evidence.length));
+}
+// Circles numbers that the policy line does not contain
+function circled(parent, claim, evidence) {
+  const line = add(parent, "p");
+  const known = evidence.match(/\d+/g) || [];
+  claim.split(/(\d+)/).forEach(part => {
+    if (/^\d+$/.test(part) && known.length && !known.includes(part)) add(line, "span", part, "wrong");
+    else line.append(part);
   });
 }
-function robot(mood, words) {
-  $("hero").className = "hero " + mood + (mood === "idle" ? "" : " tint");
-  $("bubble").textContent = words;
+function reset() {
+  $("results").replaceChildren();
+  $("copy").replaceChildren();
+  $("verdict").textContent = "";
 }
 let latest = 0;
 async function run(save) {
   const turn = ++latest;
   const policy = $("policy").value.trim(), answer = $("answer").value.trim();
-  $("results").replaceChildren();
-  ["s", "n", "c"].forEach(id => $(id).textContent = 0);
-  if (!policy || !answer) return robot("unsure", "I need both the policy and the answer.");
-  robot("idle", "Checking…");
+  reset();
+  if (!policy || !answer) return $("verdict").textContent = "I need both sheets first.";
   try {
     const res = await fetch("/check", { method: "POST", body: JSON.stringify({ policy, answer }) });
     if (!res.ok) throw new Error();
     const items = await res.json();
     if (turn !== latest) return;
-    const count = v => items.filter(i => i.verdict === v).length;
-    const s = count("SUPPORTED"), n = count("NOT SUPPORTED"), c = count("CONTRADICTED");
-    $("s").textContent = s; $("n").textContent = n; $("c").textContent = c;
-    if (!items.length) return robot("unsure", "I found no claims there.");
-    if (c) robot("bad", "Stop. The policy says otherwise.");
-    else if (n) robot("unsure", "I can't find all of that.");
-    else robot("good", "That matches the policy.");
+    const has = v => items.some(i => i.verdict === v);
+    $("verdict").textContent = !items.length ? "Nothing to check."
+      : has("CONTRADICTED") ? "Hold on. The policy says otherwise."
+      : has("NOT SUPPORTED") ? "Hmm. I can't prove all of this."
+      : "Checks out.";
     items.forEach((item, i) => {
-      const [tone, label] = looks[item.verdict];
-      const card = add($("results"), "article", "", "result " + tone);
-      card.style.animationDelay = i * 0.12 + "s";
-      add(card, "strong", label);
-      marked(card, "h3", item.claim, item.evidence);
-      if (item.evidence) marked(card, "blockquote", item.evidence, item.claim);
-      add(card, "div", item.reason);
+      const card = add($("results"), "article", "", "claim");
+      card.tabIndex = 0;
+      const body = add(card, "div");
+      circled(body, item.claim, item.evidence);
+      add(body, "small", item.reason);
+      const stamp = add(card, "span", item.verdict, "stamp " + item.verdict.split(" ")[0]);
+      stamp.style.animationDelay = i * 0.25 + "s";
+      card.onclick = card.onfocus = () => showPolicy(item.evidence);
     });
+    showPolicy(items.find(i => i.evidence)?.evidence);
     if (save) {
-      const row = document.createElement("div");
-      row.className = "row";
-      $("log").prepend(row);
-      add(row, "span", answer);
-      add(row, "b", `${s}/${items.length} supported`);
+      const good = items.filter(i => i.verdict === "SUPPORTED").length;
+      add($("log"), "p", `${answer} (${good}/${items.length} supported)`);
     }
   } catch {
-    if (turn === latest) robot("unsure", "I couldn't reach the checker. Try again.");
+    if (turn === latest) $("verdict").textContent = "The checker didn't answer. Try again.";
   }
 }
-const clearPick = () => document.querySelectorAll(".ex").forEach(el => el.classList.remove("on"));
+const unpick = () => document.querySelectorAll(".note").forEach(n => n.classList.remove("on"));
 $("go").onclick = () => run(true);
-$("policy").oninput = $("answer").oninput = clearPick;
-document.querySelectorAll("nav button").forEach(button => button.onclick = () => {
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === button));
-  ["home", "past", "about"].forEach(id => $(id).hidden = id !== button.dataset.view);
-  scrollTo(0, 0);
-});
+$("policy").oninput = $("answer").oninput = () => { latest++; unpick(); reset(); };
 fetch("/examples.json").then(r => r.json()).then(data => {
-  const cases = [...data.cases,
+  $("policy").value = data.policy;
+  [...data.cases,
     { name: "Wrong number", answer: "Refunds are available within 60 days." },
-    { name: "Flipped “no”", answer: "Shipping fees are refunded." },
-    { name: "Off topic", answer: "Our office has a nice cafe." }];
-  const colors = ["#dcd7f0", "#e4e4e4", "#d3ece3", "#f1e2c6", "#f3d5da", "#d6e4f5"];
-  cases.forEach((item, i) => {
-    const card = add($("cards"), "button", "", "ex");
-    card.style.background = colors[i % colors.length];
-    add(card, "b", item.name);
-    add(card, "span", item.answer);
-    card.onclick = () => {
-      clearPick();
-      card.classList.add("on");
+    { name: "Flipped “no”", answer: "Shipping fees are refunded." }
+  ].forEach(item => {
+    const note = add($("notes"), "button", item.name, "note");
+    note.onclick = () => {
+      unpick();
+      note.classList.add("on");
       $("policy").value = data.policy;
       $("answer").value = item.answer;
       run(false);
     };
   });
-  $("cards").firstChild.click();
-}).catch(() => robot("unsure", "Examples did not load."));
+}).catch(() => $("verdict").textContent = "Examples did not load.");
 </script>
 </body>
 </html>
