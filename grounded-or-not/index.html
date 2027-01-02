@@ -9,56 +9,57 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:15px/1.5 Figtree,system-ui,sans-serif;background:#faf9ff;color:#131a45;overflow-wrap:anywhere}
 .app{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:100vh}
-nav{background:#fff;border-right:1px solid #eceafa;padding:24px 12px}
-nav div{position:sticky;top:24px;display:grid;gap:14px}
-.logo{font-size:38px;text-align:center}
-nav button{border:0;border-radius:16px;background:none;padding:14px 4px;font:600 13px Figtree,sans-serif;color:#4b527a;cursor:pointer}
+nav{background:#fff;border-right:1px solid #eceafa;padding:20px 12px}
+nav div{position:sticky;top:20px;display:grid;gap:12px}
+.logo{font-size:34px;text-align:center}
+nav button{border:0;border-radius:16px;background:none;padding:12px 4px;font:600 13px Figtree,sans-serif;color:#4b527a;cursor:pointer}
 nav button b{display:block;font-size:22px}
 nav button.on{background:#eeeafd;color:#4a27c4}
-main{padding:24px 32px;max-width:1180px;width:100%;margin:auto;min-width:0}
-.badge{display:inline-block;background:#e8e3fd;color:#4a27c4;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
-h1{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.2;margin-top:8px}
-h2{font-size:19px;margin:18px 0 10px}
-.sub{color:#545b85;font-size:16px}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.ex{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:12.5px;color:inherit;border:1.5px solid hsl(var(--h) 60% 88%);background:hsl(var(--h) 80% 97%);border-radius:16px;padding:12px;cursor:pointer;transition:.2s}
-.ex i{flex:none;width:34px;height:34px;border-radius:50%;background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 60% 35%);display:grid;place-items:center;font:800 16px Figtree,sans-serif}
-.ex b{display:block;font-size:14px}
-.ex:hover{transform:translateY(-3px);box-shadow:0 10px 22px #3b2a8a22}
+main{padding:18px 28px;max-width:1180px;width:100%;margin:auto;min-width:0}
+h1{font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.2}
+h2{font-size:18px;margin:14px 0 8px}
+.sub{color:#545b85}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.ex{display:flex;gap:8px;align-items:center;text-align:left;font:700 13.5px Figtree,sans-serif;color:inherit;border:1.5px solid hsl(var(--h) 60% 86%);background:hsl(var(--h) 80% 97%);border-radius:14px;padding:8px 10px;cursor:pointer;transition:.2s}
+.ex i{flex:none;width:28px;height:28px;border-radius:50%;background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 60% 35%);display:grid;place-items:center;font-style:normal}
+.ex:hover{transform:translateY(-2px);box-shadow:0 8px 18px #3b2a8a22}
 .ex.on{border-color:#6c4ce0;box-shadow:0 0 0 2px #6c4ce0}
-.box{background:#fff;border:1px solid #eceafa;border-radius:22px;padding:14px;box-shadow:0 8px 28px #3b2a8a0d}
-.policy{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;background:#f6f5fd;border-radius:14px;padding:12px 14px}
-.chat{height:340px;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:10px}
-.me{align-self:flex-end;max-width:80%;background:#e8e3fd;border-radius:18px 18px 4px 18px;padding:10px 16px;animation:rise .3s both}
-.bot{display:flex;gap:10px;align-items:flex-start;max-width:90%;animation:rise .4s both}
-.face{flex:none;width:36px;height:36px;border-radius:50%;background:#eeeafd;display:grid;place-items:center;font-size:20px}
-.reply{background:var(--bg);border-radius:4px 18px 18px 18px;padding:12px 16px;min-width:0}
-.reply strong{color:var(--t);font-size:16px;display:block}
-.reply blockquote{background:#fff9;border-radius:12px;padding:8px 12px;margin:6px 0}
+.box{background:#fff;border:1px solid #eceafa;border-radius:20px;padding:12px;box-shadow:0 8px 28px #3b2a8a0d}
+.policy{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;background:#f6f5fd;border-radius:14px;padding:10px 14px}
+.chat{min-height:110px;padding:12px 2px;display:flex;flex-direction:column;gap:10px}
+.me{align-self:flex-end;max-width:80%;background:#e8e3fd;border-radius:18px 18px 4px 18px;padding:9px 15px;animation:rise .3s both}
+.bot{display:flex;gap:10px;align-items:flex-start;max-width:92%;animation:rise .4s both}
+.face{flex:none;width:40px;height:40px;border-radius:50%;background:#eeeafd url(robot.png) 50% 27%/215% no-repeat}
+.bot.unsure .face{background-image:url(robot-unsure.png)}
+.bot.bad .face{background-image:url(robot-bad.png)}
+.reply{background:var(--bg);border-radius:4px 18px 18px 18px;padding:11px 15px;min-width:0}
+.reply strong{color:var(--t);display:block}
+.reply blockquote{background:#fff9;border-radius:12px;padding:7px 11px;margin:6px 0}
 .reply small{display:block;color:#545b85}
 mark{background:#fff0a8;font-weight:800;border-radius:4px;padding:0 4px}
 .ask{display:flex;gap:8px;border:2px solid #cfc6f7;border-radius:30px;padding:5px}
 .ask:focus-within{border-color:#6c4ce0}
 .ask input{flex:1;min-width:0;border:0;outline:0;background:none;padding:8px 14px;font:inherit;color:inherit}
 .ask button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#4423b8,#7a5be8);color:#fff;font-size:18px;cursor:pointer}
-.ask button:active{transform:scale(.9)}
+.clear{border:0;background:none;color:#4a27c4;font:600 13px Figtree,sans-serif;cursor:pointer;margin-top:8px;padding:4px 8px}
 .good{--t:#14804a;--bg:#e4f6ec}.unsure{--t:#9a6200;--bg:#fff3d6}.bad{--t:#b3261e;--bg:#fde7ea}.idle{--t:#4a27c4;--bg:#eeeafd}
-.panel{position:sticky;top:20px;padding:18px}
-.status{background:var(--bg);color:var(--t);border-radius:16px;padding:14px;font-weight:700;text-align:center;font-size:16px}
-.stage{min-height:250px;display:grid;place-items:center}
-.stage img{width:100%;max-height:300px;object-fit:contain}
+.panel{position:sticky;top:16px;padding:16px}
+.status{background:var(--bg);color:var(--t);border-radius:16px;padding:12px;font-weight:700;text-align:center}
+.stage{min-height:230px;display:grid;place-items:center}
+.stage img{width:100%;max-height:280px;object-fit:contain}
 .pop{animation:pop .55s cubic-bezier(.3,1.8,.5,1)}
+.caption{text-align:center;font-weight:700;font-size:13px;color:#545b85;margin-bottom:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}
-.stats div{background:#f4f2fd;border-radius:14px;padding:10px 2px}
+.stats div{background:#f4f2fd;border-radius:14px;padding:8px 2px}
 .stats b{display:block;font-size:22px}
 .row{background:#fff;border:1px solid #eceafa;border-radius:14px;padding:12px 16px;margin-top:8px}
 ul{padding-left:20px}
 [hidden]{display:none!important}
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static}.cards{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.app{display:block;padding-bottom:90px}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:6px}nav div{position:static;grid-template-columns:repeat(3,1fr)}.logo{display:none}main{padding:16px}.cards,.policy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1}.stage{min-height:0}.stage img{max-height:160px}}
+@media(max-width:560px){.app{display:block;padding-bottom:90px}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:6px}nav div{position:static;grid-template-columns:repeat(3,1fr)}.logo{display:none}main{padding:14px}.cards{grid-template-columns:1fr 1fr}.policy{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,23 +74,23 @@ ul{padding-left:20px}
 <main>
   <section id="home" class="grid">
     <div>
-      <span class="badge">✦ Bot Check</span>
       <h1>Is the bot grounded, or making it up?</h1>
       <p class="sub">Pick an example or type your own claim.</p>
       <div class="cards" id="cards"></div>
-      <h2>✦ Your check</h2>
       <div class="box">
         <div class="policy"><b>📄 Policy</b><span id="policy"></span></div>
         <div class="chat" id="chat" aria-live="polite"></div>
         <form class="ask" id="form">
-          <input id="claim" aria-label="Your claim" autocomplete="off" placeholder="Type your claim here, e.g. Shipping fees are refunded">
+          <input id="claim" aria-label="Your claim" autocomplete="off" placeholder="Type a claim, e.g. Shipping fees are refunded">
           <button aria-label="Check claim">➤</button>
         </form>
+        <button class="clear" id="clear" type="button">Clear chat</button>
       </div>
     </div>
     <aside class="box panel">
       <div class="status idle" id="status" aria-live="polite">Give me a claim to check.</div>
       <div class="stage"><img id="robot" src="robot.png" alt="Robot inspector"></div>
+      <p class="caption">This check</p>
       <div class="stats">
         <div>✅<b id="s">0</b>Supported</div>
         <div>❔<b id="n">0</b>Not found</div>
@@ -138,19 +139,20 @@ function mood(tone, words) {
 }
 function botSays(tone) {
   const row = add($("chat"), "div", "", "bot " + tone);
-  add(row, "span", "🤖", "face");
+  add(row, "span", "", "face");
   return add(row, "div", "", "reply");
 }
-const scrollDown = () => $("chat").scrollTop = $("chat").scrollHeight;
+const showLatest = () => $("form").scrollIntoView({ block: "nearest" });
+const zero = () => ["s", "n", "c"].forEach(id => $(id).textContent = 0);
+const unpick = () => document.querySelectorAll(".ex").forEach(el => el.classList.remove("on"));
 let latest = 0;
 async function ask(text) {
   const turn = ++latest;
   add($("chat"), "div", text, "me");
-  scrollDown();
-  ["s", "n", "c"].forEach(id => $(id).textContent = 0);
+  zero();
   if (/^(how|what|when|where|why|who|which)\b/i.test(text)) {
     botSays("unsure").textContent = "I can't answer open questions. Give me a claim, like \"Refunds are available within 60 days\".";
-    scrollDown();
+    showLatest();
     return mood("unsure", "Try it as a claim.");
   }
   mood("idle", "Checking…");
@@ -171,15 +173,26 @@ async function ask(text) {
       add(reply, "strong", titles[item.verdict]);
       marked(reply, "div", item.claim, item.evidence);
       if (item.evidence) marked(reply, "blockquote", "Policy says: " + item.evidence, item.claim);
-      add(reply, "small", item.reason);
+      add(reply, "small", item.evidence ? item.reason : "The policy doesn't mention this.");
     });
-    scrollDown();
+    showLatest();
     add($("log"), "p", `${text} (${s}/${items.length} supported)`, "row");
   } catch {
     if (turn === latest) mood("unsure", "Couldn't reach the checker. Try again.");
   }
 }
-const unpick = () => document.querySelectorAll(".ex").forEach(el => el.classList.remove("on"));
+function greet() {
+  botSays("idle").textContent = "Hi! Tell me something about refunds and I'll check it against the policy.";
+}
+$("clear").onclick = () => {
+  latest++;
+  $("chat").replaceChildren();
+  zero();
+  unpick();
+  greet();
+  mood("idle", "Give me a claim to check.");
+  scrollTo(0, 0);
+};
 $("form").onsubmit = e => {
   e.preventDefault();
   const text = $("claim").value.trim();
@@ -195,7 +208,7 @@ document.querySelectorAll("nav button").forEach(button => button.onclick = () =>
 });
 fetch("/examples.json").then(r => r.json()).then(data => {
   $("policy").textContent = data.policy;
-  botSays("idle").textContent = "Hi! Tell me something about refunds and I'll check it against the policy.";
+  greet();
   const cases = [
     ["Supported", "Refunds are available within 30 days with a receipt.", 255, "✓"],
     ["Not supported", "We offer free pickup for returns.", 230, "✕"],
@@ -207,10 +220,9 @@ fetch("/examples.json").then(r => r.json()).then(data => {
   cases.forEach(([name, text, hue, icon]) => {
     const card = add($("cards"), "button", "", "ex");
     card.style.setProperty("--h", hue);
+    card.title = text;
     add(card, "i", icon);
-    const body = add(card, "span");
-    add(body, "b", name);
-    body.append(text);
+    card.append(name);
     card.onclick = () => {
       unpick();
       card.classList.add("on");
