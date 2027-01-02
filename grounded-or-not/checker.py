@@ -4,7 +4,8 @@ import re
 import sys
 
 STOP = set("a an the is are was be been to of in on for with and or but we you your our "
-           "i it this that can will may if at by from as get offer do does".split())
+           "i it this that can will may if at by from as get offer do does "
+           "has have had there here".split())
 NEGATIONS = {"not", "no", "never", "without", "cannot"}
 ABSOLUTES = {"all", "every", "any", "always", "anytime", "guaranteed"}
 LIMITS = {"only", "unless", "except"}
@@ -55,7 +56,7 @@ def judge(claim, sources):
     best = max(sources, key=score, default="")
     match = score(best)
     if match < 0.4:
-        return "NOT SUPPORTED", "", "No policy sentence talks about this."
+        return "NOT SUPPORTED", "", "The policy box says nothing about this claim."
 
     said, known = set(words(claim)), set(words(best))
     extra_numbers = {w for w in said if w.isdigit()} - known
